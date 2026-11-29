@@ -316,6 +316,38 @@
     "EDU": 16
    },
    "at": 1795933462531
+  },
+  "orig:木栖 慶次": {
+   "id": "orig:木栖 慶次",
+   "category": "もなかも",
+   "name": "木栖 慶次",
+   "thumb": "image/iきずみ.webp",
+   "images": [
+    "image/きずみ.webp"
+   ],
+   "diffs": [
+    [
+     "image/きずみ_にぱ.webp",
+     "image/きずみ_えっ.webp",
+     "image/きずみ_真顔.webp",
+     "image/きずみ_叫び.webp",
+     "image/きずみ_号泣.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/11829031",
+   "tags": "きずみ",
+   "description": "年齢：25<br>性別：男<br>身長：182<br>誕生日：2/21<br>職業：刑事<br>出身：プルガトリウムの夜<br>関係：直毘の部下",
+   "stats": {
+    "STR": 13,
+    "CON": 13,
+    "POW": 12,
+    "DEX": 13,
+    "APP": 13,
+    "SIZ": 15,
+    "INT": 16,
+    "EDU": 19
+   },
+   "at": 1795933685783
   }
  },
  "text": [],
