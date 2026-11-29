@@ -245,7 +245,11 @@
     [
      "image/imx1f46s3ogc1d0_0-mx1f46s4.webp",
      "image/imx1f46s3ogc1d0_1-mx1f4917.webp",
-     "image/imx1f46s3ogc1d0_2-mx1f4aql.webp"
+     "image/haisakitukumo_doya.webp",
+     "image/haisakitukumo_kangaeru.webp",
+     "image/haisakitukumo_kyomunaki.webp",
+     "image/imx1f46s3ogc1d0_2-mx1f4aql.webp",
+     "image/haisakitukumon.webp"
     ]
    ],
    "url": "https://iachara.com/view/10960490",
@@ -261,7 +265,7 @@
     "INT": 16,
     "EDU": 17
    },
-   "at": 1795931283027
+   "at": 1795935457780
   },
   "orig:薮井 社": {
    "id": "orig:薮井 社",
