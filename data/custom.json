@@ -195,7 +195,10 @@
    "diffs": [
     [
      "image/ぽち_どや.webp",
-     "image/imx1exbgjcicud0_1-mx1exbgj.webp"
+     "image/imx1exbgjcicud0_1-mx1exbgj.webp",
+     "image/ぽち_フーッ.webp",
+     "image/ぽち_SAN.webp",
+     "image/ぽち_スリープ.webp"
     ],
     [
      "image/imx1exbgjcicud1_0-mx1exd0m.webp"
@@ -214,7 +217,7 @@
     "INT": 18,
     "EDU": 17
    },
-   "at": 1795930962498
+   "at": 1795932989565
   },
   "orig:灰咲 白": {
    "id": "orig:灰咲 白",
