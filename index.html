@@ -3365,7 +3365,7 @@ const diffImages = {
 };
 
 // 編集機能：data/custom.json の追加・編集内容を既存データに反映（初期化より前に実行）
-if (window.TRPGEdit) { try { TRPGEdit.applyOverlay({ videoData: videoData, charaStats: charaStats }); } catch (e) { console.error(e); } }
+if (window.TRPGEdit) { try { TRPGEdit.applyOverlay({ videoData: videoData, charaStats: charaStats, diffImages: diffImages }); } catch (e) { console.error(e); } }
 
 
 
@@ -5125,25 +5125,26 @@ cocofoSortSelect.addEventListener('change', () => {
   searchBox.dispatchEvent(new Event('input'));
 });
 
-//キャラ差分処理
+//キャラ差分処理（差分は1枚でも、配列で複数でもOK。クリックするたびに 元 → 差分1 → 差分2 … → 元 と切り替わる）
 document.getElementById("charaImage").addEventListener("click", () => {
   const img = document.getElementById("charaImage");
   const current = img.getAttribute("src");
+  if (!current) return;
+  const listOf = original => [original].concat(diffImages[original]);
 
-  // current が差分のファイル名なら → 元画像に戻す
+  // 今表示しているのが元画像なら、最初の差分へ
+  if (diffImages[current]) {
+    img.src = listOf(current)[1];
+    return;
+  }
+  // 今表示しているのが差分なら、次の差分へ（最後なら元画像へ）
   for (const original in diffImages) {
-    const diff = diffImages[original];
-
-    // 今表示しているのが差分なら元に戻す
-    if (current.endsWith(diff)) {
-      img.src = original;
+    const list = listOf(original);
+    const i = list.findIndex((p, idx) => idx > 0 && current.endsWith(p));
+    if (i > 0) {
+      img.src = list[(i + 1) % list.length];
       return;
     }
-  }
-
-  // 現在が元画像なら差分へ
-  if (diffImages[current]) {
-    img.src = diffImages[current];
   }
 });
 

@@ -30,6 +30,11 @@
   function uid(prefix) {
     return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
+  // 差分は 文字列 または 配列。配列にそろえる
+  function toArr(v) {
+    if (Array.isArray(v)) return v.filter(Boolean);
+    return v ? [v] : [];
+  }
   function isData(v) { return typeof v === 'string' && v.indexOf('data:image/') === 0; }
   function todayStr() {
     var d = new Date();
@@ -183,7 +188,7 @@
       stats: stats
     };
   }
-  function applyChara(ov, stats) {
+  function applyChara(ov, stats, diffMap) {
     var root = document.getElementById('chara');
     var recs = Object.keys(ov.chara).map(function (k) { return ov.chara[k]; }).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
     recs.forEach(function (rec) {
@@ -207,6 +212,16 @@
       card.querySelector('img').src = rec.thumb || FALLBACK_THUMB;
       card.querySelector('span').textContent = rec.name;
       var entry = charaEntry(rec);
+      // 差分（立ち絵クリックで切り替わる画像）を diffImages に反映
+      if (diffMap && Array.isArray(rec.diffs)) {
+        (rec.images || []).forEach(function (im, i) {
+          if (!im) return;
+          var d = toArr(rec.diffs[i]);
+          if (d.length > 1) diffMap[im] = d;
+          else if (d.length === 1) diffMap[im] = d[0];
+          else delete diffMap[im];
+        });
+      }
       if (oldName && oldName !== rec.name) rekey(stats, oldName, rec.name, entry);
       else stats[rec.name] = entry;
     });
@@ -344,7 +359,7 @@
     var ov = mergeOv(readRemoteSync(), pruneLocal(readLocal()));
     window.__trpgOverlay = ov;
     try { tagOrigCards(); } catch (e) { console.error(e); }
-    try { applyChara(ov, ctx.charaStats); } catch (e) { console.error(e); }
+    try { applyChara(ov, ctx.charaStats, ctx.diffImages); } catch (e) { console.error(e); }
     ov.text.forEach(function (r) { try { applyText(r); } catch (e) { console.error(e); } });
     ov.room.forEach(function (r) { try { applyRoom(r); } catch (e) { console.error(e); } });
     ov.youtube.forEach(function (r) { try { applyYouTube(r, ctx.videoData); } catch (e) { console.error(e); } });
@@ -413,6 +428,14 @@
         if (isData(r.images[i])) r.images[i] = await uploadDataUrl(gh, r.images[i], hint + 'b' + i);
       }
     }
+    if (kind === 'chara' && Array.isArray(r.diffs)) {
+      for (var j = 0; j < r.diffs.length; j++) {
+        r.diffs[j] = toArr(r.diffs[j]);
+        for (var k = 0; k < r.diffs[j].length; k++) {
+          if (isData(r.diffs[j][k])) r.diffs[j][k] = await uploadDataUrl(gh, r.diffs[j][k], hint + 'd' + j + '_' + k);
+        }
+      }
+    }
     return r;
   }
   function addRec(ov, kind, rec) {
@@ -462,6 +485,7 @@
       '.te-prev{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft)}',
       '.te-mini{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.72rem;font-family:inherit;cursor:pointer;color:var(--text-muted)}',
       '.te-listrow{border:1px dashed var(--border);border-radius:10px;padding:.5rem;margin-bottom:.5rem}',
+      '.te-diffbox{margin:.3rem 0 .5rem;padding-left:.5rem;border-left:3px solid var(--primary-soft)}',
       '.te-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}',
       '.te-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}',
       '.te-grid4 .te-label{text-align:center;margin-bottom:.1rem}',
@@ -642,29 +666,64 @@
     refresh();
     return { el: wrap, get: function () { return state.v; } };
   }
-  function imageListField(label, values, maxDim) {
+  // 立ち絵の一覧。各立ち絵に「差分（クリックで切り替わる画像）」を1枚ずつ付けられる
+  function imageListField(label, values, maxDim, diffs) {
     var wrap = el('div', 'te-field');
     wrap.appendChild(el('span', 'te-label', label));
     var list = el('div');
     var rows = [];
-    function add(v) {
+    function add(v, d) {
       var f = imageField(null, v, maxDim);
       var row = el('div', 'te-listrow');
       row.appendChild(f.el);
+      var dBox = el('div', 'te-diffbox');
+      dBox.appendChild(el('span', 'te-label', '表情差分（任意・複数可）'));
+      var dList = el('div');
+      var dRows = [];
+      function addDiff(dv) {
+        var df = imageField(null, dv, maxDim);
+        var dr = el('div', 'te-listrow');
+        dr.appendChild(df.el);
+        var drm = el('button', 'te-mini', 'この差分を削除');
+        drm.type = 'button';
+        drm.addEventListener('click', function () { dr.remove(); dRows.splice(dRows.indexOf(df), 1); });
+        dr.appendChild(drm);
+        dList.appendChild(dr);
+        dRows.push(df);
+      }
+      toArr(d).forEach(addDiff);
+      var dAdd = el('button', 'te-mini', '＋ 差分を追加');
+      dAdd.type = 'button';
+      dAdd.addEventListener('click', function () { addDiff(''); });
+      dBox.appendChild(dList);
+      dBox.appendChild(dAdd);
+      dBox.appendChild(el('small', 'te-hint', 'この立ち絵をクリックするたびに、差分が順番に切り替わります。空なら差分なし'));
+      row.appendChild(dBox);
+      var fd = { get: function () { return dRows.map(function (x) { return x.get(); }).filter(Boolean); } };
       var rm = el('button', 'te-mini', 'この画像を削除');
       rm.type = 'button';
-      rm.addEventListener('click', function () { row.remove(); rows.splice(rows.indexOf(f), 1); });
+      var item = { img: f, diff: fd };
+      rm.addEventListener('click', function () { row.remove(); rows.splice(rows.indexOf(item), 1); });
       row.appendChild(rm);
       list.appendChild(row);
-      rows.push(f);
+      rows.push(item);
     }
-    values.forEach(add);
-    var ab = el('button', 'te-mini', '＋ 画像を追加（差分など）');
+    values.forEach(function (v, i) { add(v, diffs && diffs[i]); });
+    var ab = el('button', 'te-mini', '＋ 画像を追加（立ち絵の別バージョンなど）');
     ab.type = 'button';
-    ab.addEventListener('click', function () { add(''); });
+    ab.addEventListener('click', function () { add('', ''); });
     wrap.appendChild(list);
     wrap.appendChild(ab);
-    return { el: wrap, get: function () { return rows.map(function (r) { return r.get(); }).filter(Boolean); } };
+    return {
+      el: wrap,
+      get: function () { return rows.map(function (r) { return r.img.get(); }).filter(Boolean); },
+      // 立ち絵と差分を同じ並びで返す（立ち絵が空の行は除く）
+      pairs: function () {
+        var out = rows.map(function (r) { return { img: r.img.get(), diff: r.diff.get() }; })
+          .filter(function (p) { return p.img; });
+        return { images: out.map(function (p) { return p.img; }), diffs: out.map(function (p) { return p.diff || []; }) };
+      }
+    };
   }
 
   /* ---------- カテゴリ一覧（初期状態のスナップショット） ---------- */
@@ -740,7 +799,8 @@
     wrap.appendChild(field('名前（一覧に表示される名前）', fName));
     var fThumb = imageField('アイコン画像（一覧用）', thumb, 800);
     wrap.appendChild(fThumb.el);
-    var fBody = imageListField('全身立ち絵（複数可・空でもOK）', imgs, 2000);
+    var curDiffs = imgs.map(function (im) { return toArr(typeof diffImages !== 'undefined' ? diffImages[im] : null); });
+    var fBody = imageListField('全身立ち絵（複数可・空でもOK）', imgs, 2000, curDiffs);
     wrap.appendChild(fBody.el);
     var fUrl = textInput(data.url || '', 'https://iachara.com/view/…');
     wrap.appendChild(field('キャラシURL', fUrl));
@@ -802,6 +862,7 @@ PROFILE_FIELDS.forEach(function (f) {
         if (Object.keys(stats).some(function (k) { return k === nm && k !== name; })) return { error: '同じ名前の探索者がすでにいます' };
         var th = fThumb.get();
         if (!th) return { error: 'アイコン画像を設定してください' };
+        var body = fBody.pairs();
         var p = {};
         PROFILE_FIELDS.forEach(function (f) { p[f[0]] = pin[f[0]].value; });
         p.extra = fExtra.value;
@@ -811,7 +872,7 @@ PROFILE_FIELDS.forEach(function (f) {
           kind: 'chara',
           rec: {
             id: card ? card.dataset.editId : uid('c-'),
-            category: c.name, name: nm, thumb: th, images: fBody.get(),
+            category: c.name, name: nm, thumb: th, images: body.images, diffs: body.diffs,
             url: fUrl.value.trim(), tags: fTags.get(),
             description: buildDesc(p), stats: st
           }
