@@ -546,23 +546,57 @@
       }
     };
   }
+  // 画像を縮小して data URL にする（透過を保ち、できるだけ画質を落とさない）
+  //  - すでに webp で縮小不要なら、元のデータをそのまま使う（再圧縮しない）
+  //  - 縮小は段階的に半分ずつ行い、高品質な補間を使う
+  //  - webp で書き出す（品質 0.95、透過対応）。webp に対応しないブラウザでは
+  //    透過があれば PNG、なければ JPEG（透過を黒くしない）
   function resizeToDataURL(file, max) {
     return new Promise(function (resolve, reject) {
       var fr = new FileReader();
       fr.onload = function () {
+        var src = fr.result;
         var img = new Image();
         img.onload = function () {
-          var s = Math.min(1, max / Math.max(img.width, img.height));
-          var c = document.createElement('canvas');
-          c.width = Math.max(1, Math.round(img.width * s));
-          c.height = Math.max(1, Math.round(img.height * s));
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          var d = c.toDataURL('image/webp', 0.86);
-          if (d.indexOf('data:image/webp') !== 0) d = c.toDataURL('image/jpeg', 0.88);
+          var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+          var s = Math.min(1, max / Math.max(w0, h0));
+          if (s === 1 && file.type === 'image/webp') { resolve(src); return; }
+          var tw = Math.max(1, Math.round(w0 * s)), th = Math.max(1, Math.round(h0 * s));
+          function make(w, h) {
+            var c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            var x = c.getContext('2d');
+            x.clearRect(0, 0, w, h); // 透明のまま（黒で塗らない）
+            x.imageSmoothingEnabled = true;
+            x.imageSmoothingQuality = 'high';
+            return c;
+          }
+          // 半分ずつ縮めてから最終サイズへ（一度に縮めるより滑らか）
+          var cur = img, cw = w0, ch = h0;
+          while (cw / 2 > tw && ch / 2 > th) {
+            var nw = Math.round(cw / 2), nh = Math.round(ch / 2);
+            var t = make(nw, nh);
+            t.getContext('2d').drawImage(cur, 0, 0, nw, nh);
+            cur = t; cw = nw; ch = nh;
+          }
+          var c = make(tw, th);
+          c.getContext('2d').drawImage(cur, 0, 0, tw, th);
+
+          var d = c.toDataURL('image/webp', 0.95);
+          if (d.indexOf('data:image/webp') !== 0) {
+            // webp を書き出せないブラウザ：透過があれば PNG にする
+            var hasAlpha = false;
+            try {
+              var px = c.getContext('2d').getImageData(0, 0, tw, th).data;
+              for (var i = 3; i < px.length; i += 4) { if (px[i] < 255) { hasAlpha = true; break; } }
+            } catch (e) { hasAlpha = true; }
+            if (hasAlpha) d = c.toDataURL('image/png');
+            else d = c.toDataURL('image/jpeg', 0.95);
+          }
           resolve(d);
         };
         img.onerror = reject;
-        img.src = fr.result;
+        img.src = src;
       };
       fr.onerror = reject;
       fr.readAsDataURL(file);
@@ -704,9 +738,9 @@
     wrap.appendChild(field('カテゴリ', cat.el));
     var fName = textInput(name, '例: 薮井 社');
     wrap.appendChild(field('名前（一覧に表示される名前）', fName));
-    var fThumb = imageField('アイコン画像（一覧用）', thumb, 512);
+    var fThumb = imageField('アイコン画像（一覧用）', thumb, 800);
     wrap.appendChild(fThumb.el);
-    var fBody = imageListField('全身立ち絵（複数可・空でもOK）', imgs, 1400);
+    var fBody = imageListField('全身立ち絵（複数可・空でもOK）', imgs, 2000);
     wrap.appendChild(fBody.el);
     var fUrl = textInput(data.url || '', 'https://iachara.com/view/…');
     wrap.appendChild(field('キャラシURL', fUrl));
@@ -858,7 +892,7 @@ PROFILE_FIELDS.forEach(function (f) {
     wrap.appendChild(field('サブ表示（2行目・任意）', fSub, 'ペア名など'));
     var fUrl = textInput(d.url || '', 'https://nattun09.github.io/TRPG_LOG/…/log_export.html');
     wrap.appendChild(field('ログのURL', fUrl));
-    var fThumb = imageField('サムネイル画像', d.thumb || '', 900, '未設定ならサイトのアイコンを使います');
+    var fThumb = imageField('サムネイル画像', d.thumb || '', 1200, '未設定ならサイトのアイコンを使います');
     wrap.appendChild(fThumb.el);
     var fTags = tagField('タグ（PC名）', d.tags || '');
     wrap.appendChild(fTags.el);
@@ -971,7 +1005,7 @@ PROFILE_FIELDS.forEach(function (f) {
     wrap.appendChild(field('部屋名', fTitle));
     var fUrl = textInput(d.url || '', 'https://ccfolia.com/rooms/…');
     wrap.appendChild(field('ココフォリアのURL', fUrl));
-    var fThumb = imageField('サムネイル画像', d.thumb || '', 900, '未設定ならサイトのアイコンを使います');
+    var fThumb = imageField('サムネイル画像', d.thumb || '', 1200, '未設定ならサイトのアイコンを使います');
     wrap.appendChild(fThumb.el);
     var fTags = tagField('タグ', d.tags || '');
     wrap.appendChild(fTags.el);
