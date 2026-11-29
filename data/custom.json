@@ -202,6 +202,36 @@
     "EDU": 17
    },
    "at": 1795930962498
+  },
+  "orig:灰咲 白": {
+   "id": "orig:灰咲 白",
+   "category": "もなかも",
+   "name": "灰咲 白",
+   "thumb": "image/i白.webp",
+   "images": [
+    "image/白.webp"
+   ],
+   "diffs": [
+    [
+     "image/imx1f46s3ogc1d0_0-mx1f46s4.webp",
+     "image/imx1f46s3ogc1d0_1-mx1f4917.webp",
+     "image/imx1f46s3ogc1d0_2-mx1f4aql.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/10960490",
+   "tags": "白",
+   "description": "年齢：18<br>性別：男<br>身長：170<br>誕生日：7/2<br>職業：アイドル<br>出身：灰になってよかった<br>関係：仁木に攫われた",
+   "stats": {
+    "STR": 11,
+    "CON": 8,
+    "POW": 15,
+    "DEX": 11,
+    "APP": 15,
+    "SIZ": 13,
+    "INT": 16,
+    "EDU": 17
+   },
+   "at": 1795931283027
   }
  },
  "text": [],
