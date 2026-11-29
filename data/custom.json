@@ -169,6 +169,39 @@
     "EDU": 14
    },
    "at": 1795928440224
+  },
+  "orig:巡": {
+   "id": "orig:巡",
+   "category": "もなかも",
+   "name": "巡",
+   "thumb": "image/iぽち.webp",
+   "images": [
+    "image/ぽち_ノーマル.webp",
+    "image/ぽち_せんとう.webp"
+   ],
+   "diffs": [
+    [
+     "image/ぽち_どや.webp",
+     "image/imx1exbgjcicud0_1-mx1exbgj.webp"
+    ],
+    [
+     "image/imx1exbgjcicud1_0-mx1exd0m.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/11062265",
+   "tags": "ポチ",
+   "description": "性別：男<br>身長：160<br>誕生日：10/15<br>職業：最新アンドロイド<br>出身：VOID<br>関係：椿のバディ",
+   "stats": {
+    "STR": 15,
+    "CON": 13,
+    "POW": 14,
+    "DEX": 17,
+    "APP": 16,
+    "SIZ": 11,
+    "INT": 18,
+    "EDU": 17
+   },
+   "at": 1795930962498
   }
  },
  "text": [],
