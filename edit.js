@@ -649,7 +649,17 @@
     var clr = el('button', 'te-mini', '✕');
     clr.type = 'button';
     function refresh() {
-      if (isData(state.v)) { txt.value = '（アップロードした画像）'; txt.readOnly = true; }
+      if (isData(state.v)) {
+        // 保存したときに入るパスを表示する（同じ名前がすでにあれば、保存時に -2 などが付く）
+        var mm = state.v.match(/^data:image\/(\w+);/);
+        var ext = mm ? (mm[1] === 'jpeg' ? 'jpg' : mm[1]) : 'webp';
+        var bn = uploadNames[state.v];
+        var gh0 = getGh();
+        if (bn && gh0.token) txt.value = gh0.imageDir.replace(/\/+$/, '') + '/' + bn + '.' + ext;
+        else txt.value = bn ? ('（アップロードした画像）' + bn + '.' + ext) : '（アップロードした画像）';
+        txt.title = '保存すると、このパスで画像が追加されます（同じ名前がある場合は -2 などが付きます）';
+        txt.readOnly = true;
+      }
       else { txt.readOnly = false; txt.value = state.v; }
       prev.src = state.v || '';
       prev.style.display = state.v ? '' : 'none';
