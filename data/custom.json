@@ -380,6 +380,36 @@
     "EDU": 0
    },
    "at": 1795934171329
+  },
+  "orig:夏目 文人": {
+   "id": "orig:夏目 文人",
+   "category": "もなかも",
+   "name": "夏目 文人",
+   "thumb": "image/i夏目.webp",
+   "images": [
+    "image/夏目.webp"
+   ],
+   "diffs": [
+    [
+     "image/natume_ほほえみ.webp",
+     "image/natume_驚き.webp",
+     "image/natume_SAN.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/11985751",
+   "tags": "夏目",
+   "description": "年齢：36<br>性別：男<br>身長：192<br>誕生日：8/15<br>職業：小説家<br>出身：透明となった君へ<br>関係：東雲と出会った。編集者は小木。",
+   "stats": {
+    "STR": 9,
+    "CON": 9,
+    "POW": 9,
+    "DEX": 16,
+    "APP": 7,
+    "SIZ": 18,
+    "INT": 16,
+    "EDU": 16
+   },
+   "at": 1795934515022
   }
  },
  "text": [],
