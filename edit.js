@@ -409,12 +409,21 @@
     }
     throw new Error('保存が競合しました。もう一度お試しください');
   }
+  // アップロードした画像の元のファイル名（data URL → 名前）。保存時にファイル名として使う
+  var uploadNames = {};
+  function baseName(fileName) {
+    return String(fileName || '').replace(/^.*[\\\/]/, '').replace(/\.[^.]*$/, '')
+      .replace(/[\\\/:*?"<>|#%\s]+/g, '_').replace(/^_+|_+$/g, '');
+  }
   async function uploadDataUrl(gh, dataUrl, hint) {
     var m = dataUrl.match(/^data:image\/(\w+);base64,(.*)$/);
     if (!m) throw new Error('画像データが不正です');
     var ext = m[1] === 'jpeg' ? 'jpg' : m[1];
-    var slug = String(hint || 'img').replace(/[^\w\-]+/g, '') || 'img';
-    var path = gh.imageDir.replace(/\/+$/, '') + '/' + slug + '-' + Date.now().toString(36) + '.' + ext;
+    var dir = gh.imageDir.replace(/\/+$/, '');
+    // 元のファイル名をそのまま使う。同じ名前がすでにあれば -2, -3 … を付ける
+    var base = uploadNames[dataUrl] || String(hint || 'img').replace(/[^\w\-]+/g, '') || 'img';
+    var path = dir + '/' + base + '.' + ext;
+    for (var n = 2; n < 100 && await ghGet(gh, path); n++) path = dir + '/' + base + '-' + n + '.' + ext;
     await ghPut(gh, path, m[2], 'edit: add image', null);
     return path;
   }
@@ -654,7 +663,7 @@
     file.addEventListener('change', function () {
       var f = file.files[0];
       if (!f) return;
-      resizeToDataURL(f, maxDim).then(function (d) { state.v = d; refresh(); }).catch(function () { alert('画像を読み込めませんでした'); });
+      resizeToDataURL(f, maxDim).then(function (d) { var bn = baseName(f.name); if (bn) uploadNames[d] = bn; state.v = d; refresh(); }).catch(function () { alert('画像を読み込めませんでした'); });
     });
     clr.addEventListener('click', function () { state.v = ''; file.value = ''; refresh(); });
     row.appendChild(prev);
