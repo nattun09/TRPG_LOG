@@ -4107,17 +4107,26 @@ document.querySelectorAll('#chara .image-link').forEach(link => {
 });
 
 
-document.getElementById('prevChara').addEventListener('click', () => {
-  // ← 先頭を超えたら末尾に戻る
-  const prevIndex = (currentCharaIndex - 1 + charaNames.length) % charaNames.length;
-  updateCharaDetail(charaNames[prevIndex]);
-});
+// 画面に並んでいる順（重複は除く）
+function getCharaOrder() {
+  const seen = new Set();
+  return Array.from(document.querySelectorAll('#chara .image-link'))
+    .map(l => l.querySelector('span')?.textContent?.trim())
+    .filter(n => n && charaStats[n] && !seen.has(n) && seen.add(n));
+}
 
-document.getElementById('nextChara').addEventListener('click', () => {
-  // → 最後を超えたら先頭に戻る
-  const nextIndex = (currentCharaIndex + 1) % charaNames.length;
-  updateCharaDetail(charaNames[nextIndex]);
-});
+// 表示中の名前を基準に、画面の並び順で前後の探索者へ移る
+function stepChara(dir) {
+  const order = getCharaOrder();
+  if (!order.length) return;
+  const cur = document.getElementById('charaName').textContent.trim();
+  const i = order.indexOf(cur);
+  const next = i < 0 ? 0 : (i + dir + order.length) % order.length;
+  updateCharaDetail(order[next]);
+}
+
+document.getElementById('prevChara').addEventListener('click', () => stepChara(-1));
+document.getElementById('nextChara').addEventListener('click', () => stepChara(1));
 
 
 
