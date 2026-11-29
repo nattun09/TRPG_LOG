@@ -245,6 +245,42 @@
     "EDU": 17
    },
    "at": 1795931283027
+  },
+  "orig:薮井 社": {
+   "id": "orig:薮井 社",
+   "category": "もなかも",
+   "name": "薮井 社",
+   "thumb": "image/i薮井.webp",
+   "images": [
+    "image/薮井.webp",
+    "image/中学生やぶい2.webp",
+    "image/にょたやぶい.webp"
+   ],
+   "diffs": [
+    [
+     "image/薮井_るんるん.webp",
+     "image/yabui_怒り.webp",
+     "image/yabui_照れ.webp",
+     "image/yabui_おにーさん♡.webp",
+     "image/yabui_ゲス.webp"
+    ],
+    [],
+    []
+   ],
+   "url": "https://iachara.com/view/11114253",
+   "tags": "薮井",
+   "description": "年齢：28<br>性別：男<br>身長：179<br>誕生日：8/21<br>職業：ヤブ医者<br>出身：慄け！因習村<br>関係：叶とよく喧嘩してる。",
+   "stats": {
+    "STR": 13,
+    "CON": 9,
+    "POW": 17,
+    "DEX": 12,
+    "APP": 13,
+    "SIZ": 14,
+    "INT": 11,
+    "EDU": 14
+   },
+   "at": 1795932755957
   }
  },
  "text": [],
