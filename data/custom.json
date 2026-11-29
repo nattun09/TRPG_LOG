@@ -348,6 +348,38 @@
     "EDU": 19
    },
    "at": 1795933685783
+  },
+  "orig:宇瑠虎 超望": {
+   "id": "orig:宇瑠虎 超望",
+   "category": "もなかも",
+   "name": "宇瑠虎 超望",
+   "thumb": "image/iこすも.webp",
+   "images": [
+    "image/こすも.webp"
+   ],
+   "diffs": [
+    [
+     "image/こすも_照れ焦り.webp",
+     "image/こすも_仮面笑顔.webp",
+     "image/こすも_仮面うるうる.webp",
+     "image/こすも_恐怖.webp",
+     "image/こすも_陰キャ.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/11013902",
+   "tags": "こすも",
+   "description": "年齢：24<br>性別：男<br>身長：171<br>誕生日：9/26<br>職業：怪盗<br>出身：レプリカントの葬列<br>関係：贋作師のひばなと怪盗をしている",
+   "stats": {
+    "STR": 0,
+    "CON": 0,
+    "POW": 0,
+    "DEX": 0,
+    "APP": 0,
+    "SIZ": 0,
+    "INT": 0,
+    "EDU": 0
+   },
+   "at": 1795933946869
   }
  },
  "text": [],
