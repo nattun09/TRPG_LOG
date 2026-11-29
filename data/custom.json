@@ -146,6 +146,29 @@
     "EDU": 15
    },
    "at": 1792753945273
+  },
+  "c-mx1df99c206m": {
+   "id": "c-mx1df99c206m",
+   "category": "めこつ",
+   "name": "愛田 二輪",
+   "thumb": "image/imx1df99dxot4t-mx1df99d.webp",
+   "images": [
+    "image/imx1df99dxot4b0-mx1dfakm.webp"
+   ],
+   "url": "https://iachara.com/view/15834744",
+   "tags": "自転車ボーイ",
+   "description": "性別：男<br>身長：160<br>職業：不明<br>出身：ループ橋で何かが自分を待っているんです。",
+   "stats": {
+    "STR": 9,
+    "CON": 10,
+    "POW": 16,
+    "DEX": 12,
+    "APP": 10,
+    "SIZ": 12,
+    "INT": 11,
+    "EDU": 14
+   },
+   "at": 1795928440224
   }
  },
  "text": [],
