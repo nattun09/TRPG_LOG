@@ -458,6 +458,34 @@
     "EDU": 16
    },
    "at": 1795936567407
+  },
+  "c-mxnkiayuqs23": {
+   "id": "c-mxnkiayuqs23",
+   "category": "もなかも",
+   "name": "Ben Dover",
+   "thumb": "image/iBen.webp",
+   "images": [
+    "image/Ben.webp"
+   ],
+   "diffs": [
+    [
+     "image/Ben_花なし.webp"
+    ]
+   ],
+   "url": "https://iachara.com/view/15925233",
+   "tags": "ベン",
+   "description": "年齢：30<br>性別：男<br>身長：175<br>職業：古物研究科<br>出身：墓穴に納まる",
+   "stats": {
+    "STR": 16,
+    "CON": 13,
+    "POW": 9,
+    "DEX": 11,
+    "APP": 9,
+    "SIZ": 13,
+    "INT": 16,
+    "EDU": 13
+   },
+   "at": 1797270595591
   }
  },
  "text": [],
