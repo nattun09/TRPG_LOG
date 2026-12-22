@@ -486,6 +486,32 @@
     "EDU": 13
    },
    "at": 1797296876257
+  },
+  "c-mxy3lt00ebvl": {
+   "id": "c-mxy3lt00ebvl",
+   "category": "めこつ",
+   "name": "シエル",
+   "thumb": "image/isieru.webp",
+   "images": [
+    "image/sieru.webp"
+   ],
+   "diffs": [
+    []
+   ],
+   "url": "https://iachara.com/view/15921062",
+   "tags": "シエル",
+   "description": "年齢：23<br>性別：女<br>出身：墓穴に納まる<br>関係：ベンと夫婦",
+   "stats": {
+    "STR": 10,
+    "CON": 11,
+    "POW": 16,
+    "DEX": 14,
+    "APP": 14,
+    "SIZ": 12,
+    "INT": 15,
+    "EDU": 18
+   },
+   "at": 1797907333392
   }
  },
  "text": [
